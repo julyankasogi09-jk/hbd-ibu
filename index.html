@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="krem">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Ibukk</title>
+  <meta name="description" content="Surat kecil penuh rasa terima kasih, doa, dan kenangan untuk Ibukk tercinta." />
+
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       AUDIO LATAR
+  ========================================================== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/SLIPPING%20THROUGH%20MY%20FINGERS.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       HEADER MENGAMBANG (THEME SWITCHER & KONTROL MUSIK)
+       Muncul rapi di bagian atas setelah surat dibuka
+  ========================================================== -->
+  <header class="floating-header" id="floating-header" aria-label="Kontrol tampilan dan musik">
+    <!-- Pojok Kiri Atas: Pilihan 3 Tema Warna Lembut -->
+    <div class="theme-switcher" role="group" aria-label="Pilih suasana warna">
+      <span class="theme-switcher__label">Suasana</span>
+      <button
+        type="button"
+        class="theme-btn is-active"
+        data-theme-choice="krem"
+        aria-label="Tema Krem Hangat"
+        title="Krem Hangat"
+      >
+        <span class="theme-swatch theme-swatch--krem" aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        class="theme-btn"
+        data-theme-choice="sage"
+        aria-label="Tema Sage Lembut"
+        title="Sage Lembut"
+      >
+        <span class="theme-swatch theme-swatch--sage" aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        class="theme-btn"
+        data-theme-choice="rose"
+        aria-label="Tema Dusty Rose"
+        title="Dusty Rose"
+      >
+        <span class="theme-swatch theme-swatch--rose" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Pojok Kanan Atas: Tombol Mute / Unmute Musik -->
+    <button
+      type="button"
+      class="audio-toggle"
+      id="audio-toggle"
+      aria-label="Putar atau jeda musik latar"
+      aria-pressed="false"
+    >
+      <svg class="audio-icon audio-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="audio-icon audio-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <span class="audio-toggle__text" id="audio-toggle-text">Musik</span>
+    </button>
+  </header>
+
+  <!-- =========================================================
+       LAYAR PEMBUKA (WELCOME SCREEN / ENVELOPE)
+  ========================================================== -->
+  <section class="welcome-screen" id="welcome-screen" aria-label="Pembuka surat untuk Ibukk">
+    <div class="welcome-card">
+      <div class="envelope-illustration" aria-hidden="true">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">🤍</div>
+        </div>
+      </div>
+
+      <p class="welcome-eyebrow">Sebuah Surat Kecil</p>
+      <h1 class="welcome-title">Untuk Ibukk Tercinta</h1>
+      <p class="welcome-note">
+        Luangkan waktu sebentar ya, Bu. Duduk yang nyaman sebelum membuka halaman ini.
+      </p>
+
+      <button type="button" class="btn-primary btn-open" id="open-letter-btn">
+        Buka Surat untuk Ibukk
+      </button>
+
+      <p class="welcome-hint">Ketuk tombol di atas untuk membaca &amp; memutar musik lembut</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN UTAMA SURAT (MUNCUL FADE-IN SETELAH AMPLOP DIBUKA)
+  ========================================================== -->
+  <main class="letter-page is-hidden" id="letter-page">
+    <!-- SECTION 1: HERO / LAYAR PERTAMA -->
+    <section class="letter-section hero-section reveal" id="section-1">
+      <div class="container">
+        <div class="hero-ornament" aria-hidden="true">✦</div>
+        <h1 class="hero-title">Selamat Ulang Tahun, Ibukk.</h1>
+        <p class="hero-subtitle">Barakallah fii umrik, Ibukk tercinta.</p>
+        <div class="divider-line" aria-hidden="true"></div>
+        <p class="lead-paragraph">
+          Di hari yang tenang ini, aku sengaja membuat halaman kecil ini bukan sekadar untuk mengucapkan selamat ulang tahun, tapi sebagai ruang khusus untuk menyimpan sedikit dari sekian banyak rasa terima kasih yang mungkin selama ini jarang sempat terucap langsung.
+        </p>
+        <a href="#section-2" class="scroll-cue" aria-label="Lanjut membaca ke bawah">
+          <span>Baca perlahan</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TERIMA KASIH YANG TAK TERHITUNG -->
+    <section class="letter-section reveal" id="section-2">
+      <div class="container letter-card">
+        <span class="section-tag">Bagian Pertama</span>
+        <h2 class="section-heading">Terima Kasih yang Tak Terhitung</h2>
+        <div class="letter-prose">
+          <p>
+            Di hari bertambahnya usia Ibukk ini, aku cuma ingin berhenti sejenak dan bilang terima kasih—untuk semua hal besar yang terlihat, maupun hal-hal kecil yang sering kali luput kusadari. Terima kasih atas pundak yang selalu siap menampung cerita, atas telinga yang tidak pernah lelah mendengar keluh kesahku, dan atas doa-doa yang entah sejak kapan Ibukk langitkan bahkan sebelum aku tahu apa yang sedang kuperjuangkan.
+          </p>
+          <p>
+            Terima kasih karena sudah menjadi rumah yang tidak pernah menutup pintunya. Terima kasih atas kesabaran yang entah di mana batasnya, atas masakan hangat yang selalu jadi alasan untuk pulang, dan atas cara Ibukk menguatkan tanpa pernah memintaku untuk selalu terlihat kuat di depan Ibukk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TENTANG PENGORBANAN YANG DISIMPAN SENDIRI -->
+    <section class="letter-section reveal" id="section-3">
+      <div class="container letter-card">
+        <span class="section-tag">Bagian Kedua</span>
+        <h2 class="section-heading">Tentang Pengorbanan yang Disimpan Sendiri</h2>
+        <div class="letter-prose">
+          <p>
+            Makin dewasa, aku makin sering membayangkan betapa banyak pengorbanan yang Ibukk simpan sendiri agar anak-anaknya bisa melangkah lebih jauh—dari senyum yang Ibukk paksakan saat lelah, dari kata "tidak apa-apa" yang sebenarnya menyimpan banyak beban, sampai sujud-sujud malam yang tidak pernah kami dengar.
+          </p>
+          <p>
+            Aku tahu, menjadi seorang ibu bukan hal yang mudah. Ada banyak mimpi pribadi yang mungkin pernah Ibukk tunda demi memastikan kami bisa mengejar mimpi kami sendiri. Kalau hari ini aku bisa berdiri dan melangkah sejauh ini, aku sangat sadar bahwa sebagian besar kekuatannya datang dari tangan Ibukk yang menopang dan doa Ibukk yang tidak pernah putus menjaga.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERMINTAAN MAAF DARI SEORANG ANAK -->
+    <section class="letter-section reveal" id="section-4">
+      <div class="container letter-card">
+        <span class="section-tag">Bagian Ketiga</span>
+        <h2 class="section-heading">Permintaan Maaf dari Seorang Anak</h2>
+        <div class="letter-prose">
+          <p>
+            Kadang aku juga sadar, di tengah kesibukan kuliah, organisasi, dan urusan-urusan yang menyita waktu, aku belum sempat hadir sepenuh yang Ibukk pantas terima. Maaf kalau aku masih sering lupa memberi kabar tepat waktu, masih sering sibuk dengan duniaku sendiri, masih sering keras kepala, atau masih sering merepotkan.
+          </p>
+          <p>
+            Maaf atas nada bicara yang mungkin pernah kurang lembut, atas sikap yang kadang kurang peka terhadap lelahnya Ibukk, dan atas segala khilaf serta kurangku sebagai anak yang masih terus belajar. Aku memang belum sempurna sebagai anak, tapi tidak pernah sedetik pun aku berhenti berusaha untuk jadi lebih baik buat Ibukk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: SLIDE GALERI FOTO & KENANGAN (POLAROID CAROUSEL)
+    ========================================================== -->
+    <section class="letter-section gallery-section reveal" id="section-5">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Galeri Kenangan</span>
+          <h2 class="section-heading">Jejak Kenangan Bersama Ibukk</h2>
+          <p class="section-subheading"><em>Beberapa potongan momen kecil yang akan selalu kuingat.</em></p>
+        </div>
+
+        <div class="carousel" id="memory-carousel" aria-roledescription="carousel" aria-label="Galeri kenangan bersama Ibukk">
+          <div class="carousel-viewport" id="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+
+              <!-- ===================================================
+                   SLIDE FOTO 1
+              ==================================================== -->
+              <article class="carousel-slide" aria-label="Slide 1 dari 5">
+                <figure class="polaroid-card">
+                  <div class="polaroid-photo-wrap">
+                    <img
+                      src="assets/kenangan%201.jpeg"
+                      alt="Foto wisuda TK bersama Ibukk tahun 2011/2012"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <div class="memory-meta">
+                      <span class="memory-year">Kenangan • Tahun 2011 / 2012</span>
+                      <h3 class="memory-title">Wisuda Kecil Pertama</h3>
+                    </div>
+                    <p class="memory-story">
+                      Dari foto wisuda TK PGRI Negeri Jemanten ini, rasanya baru kemarin Ibukk berdiri di sampingku dengan penuh bangga. Terima kasih sudah menemani sejak langkah-langkah paling awal.
+                    </p>
+                  </figcaption>
+                </figure>
+              </article>
+
+              <!-- ===================================================
+                   SLIDE FOTO 2
+              ==================================================== -->
+              <article class="carousel-slide" aria-label="Slide 2 dari 5">
+                <figure class="polaroid-card">
+                  <div class="polaroid-photo-wrap">
+                    <img
+                      src="assets/kenangan%202.jpeg"
+                      alt="Ibukk memasak di halaman rumah"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <div class="memory-meta">
+                      <span class="memory-year">Kenangan • Hangatnya Rumah</span>
+                      <h3 class="memory-title">Masakan &amp; Lelah di Balik Dapur</h3>
+                    </div>
+                    <p class="memory-story">
+                      Di sela panas kompor dan sibuknya menyiapkan masakan di rumah, Ibukk selalu memastikan semua tercukupi. Lelah yang sering tidak Ibukk ceritakan, tapi rasanya selalu kami nikmati.
+                    </p>
+                  </figcaption>
+                </figure>
+              </article>
+
+              <!-- ===================================================
+                   SLIDE FOTO 3
+              ==================================================== -->
+              <article class="carousel-slide" aria-label="Slide 3 dari 5">
+                <figure class="polaroid-card">
+                  <div class="polaroid-photo-wrap">
+                    <img
+                      src="assets/kenangan%203.jpeg"
+                      alt="Ibukk tersenyum sambil memegang buket"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <div class="memory-meta">
+                      <span class="memory-year">Kenangan • Momen Istimewa</span>
+                      <h3 class="memory-title">Senyum Manis Ibukk</h3>
+                    </div>
+                    <p class="memory-story">
+                      Melihat Ibukk tersenyum tenang sambil memeluk buket di hari spesial seperti ini adalah pemandangan yang selalu ingin kujaga dan ulangi terus.
+                    </p>
+                  </figcaption>
+                </figure>
+              </article>
+
+              <!-- ===================================================
+                   SLIDE FOTO 4
+              ==================================================== -->
+              <article class="carousel-slide" aria-label="Slide 4 dari 5">
+                <figure class="polaroid-card">
+                  <div class="polaroid-photo-wrap">
+                    <img
+                      src="assets/kenangan%204.jpeg"
+                      alt="Ibukk dan Bapak berfoto bersama di ruang tamu"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <div class="memory-meta">
+                      <span class="memory-year">Kenangan • Rumah Kita</span>
+                      <h3 class="memory-title">Bersama Bapak &amp; Ibukk</h3>
+                    </div>
+                    <p class="memory-story">
+                      Dua sosok yang doanya tidak pernah putus mengiringi setiap langkah kami. Semoga Ibukk dan Bapak selalu diberi kesehatan, umur panjang yang berkah, dan kebahagiaan.
+                    </p>
+                  </figcaption>
+                </figure>
+              </article>
+
+              <!-- ===================================================
+                   SLIDE FOTO 5
+              ==================================================== -->
+              <article class="carousel-slide" aria-label="Slide 5 dari 5">
+                <figure class="polaroid-card">
+                  <div class="polaroid-photo-wrap">
+                    <img
+                      src="assets/kenangan%205.jpeg"
+                      alt="Momen kebersamaan keluarga mendukung di pinggir lapangan"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <div class="memory-meta">
+                      <span class="memory-year">Kenangan • Kebersamaan</span>
+                      <h3 class="memory-title">Selalu Ada Mendukung</h3>
+                    </div>
+                    <p class="memory-story">
+                      Dari pinggir lapangan sampai ruang keluarga, Ibukk selalu hadir memberi semangat. Terima kasih sudah menjadi pendukung paling tulus dalam hidup kami.
+                    </p>
+                  </figcaption>
+                </figure>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Navigasi Next / Prev & Indikator Titik -->
+          <div class="carousel-controls">
+            <button
+              type="button"
+              class="carousel-btn"
+              id="carousel-prev"
+              aria-label="Foto sebelumnya"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Pilih slide kenangan"></div>
+
+            <button
+              type="button"
+              class="carousel-btn"
+              id="carousel-next"
+              aria-label="Foto berikutnya"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="carousel-swipe-hint">Geser ke kiri atau kanan untuk melihat foto lainnya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: SLIDE VIDEO SPESIAL
+    ========================================================== -->
+    <section class="letter-section video-section reveal" id="section-6">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Video Spesial</span>
+          <h2 class="section-heading">Sedikit Cerita dalam Video</h2>
+          <p class="section-subheading"><em>Duduk santai sebentar ya, Ibukk.</em></p>
+        </div>
+
+        <div class="video-card">
+          <!-- ===================================================
+               KONTENER VIDEO RESPONSIF (16:9 sesuai video_ibu.mp4)
+               - Jika suatu saat memakai video vertikal, ubah menjadi "video-frame--9x16"
+               - Tambahkan atribut poster="assets/thumbnail.jpg" jika ingin thumbnail khusus
+          ==================================================== -->
+          <div class="video-frame video-frame--16x9">
+            <video
+              id="special-video"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              <source src="assets/video_ibu.mp4#t=0.5" type="video/mp4" />
+              Maaf, browser tidak mendukung pemutaran video HTML5.
+            </video>
+          </div>
+
+          <!-- Status halus ketika video menjeda musik latar -->
+          <p class="video-audio-note" id="video-audio-note" aria-live="polite">
+            Musik latar akan otomatis berhenti sementara saat video diputar.
+          </p>
+
+          <!-- Ganti keterangan singkat di bawah video sesuai keinginan -->
+          <p class="video-caption">
+            Sebuah video singkat berisi ucapan dan potongan doa untuk Ibukk. Semoga senyum Ibukk selalu terjaga setiap kali menontonnya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DOA TERBAIK UNTUK IBUKK -->
+    <section class="letter-section prayer-section reveal" id="section-7">
+      <div class="container letter-card prayer-card">
+        <span class="section-tag">Doa Tulus</span>
+        <h2 class="section-heading">Doa Terbaik untuk Ibukk</h2>
+        <div class="letter-prose">
+          <p>
+            Semoga di setiap angka yang bertambah pada usia Ibukk, bertambah pula rahmat, ampunan, dan keberkahan dari Allah SWT.
+          </p>
+          <p>
+            Ya Allah, jagalah Ibukk kami sebagaimana ia menjaga kami sejak kecil. Balaslah setiap lelah, tetes keringat, dan malam-malam panjang Ibukk dengan kesehatan yang kuat, umur yang penuh berkah, rezeki yang lapang, serta hati yang selalu tenteram. Ringankan segala sakit atau penat di tubuhnya, tenangkan pikirannya dari segala beban, lindungilah setiap langkahnya, dan lapangkan jalannya menuju surga-Mu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: HARAPAN, PENUTUP & INTERAKSI -->
+    <section class="letter-section closing-section reveal" id="section-8">
+      <div class="container">
+        <div class="letter-card closing-card">
+          <span class="section-tag">Penutup Surat</span>
+          <h2 class="section-heading">Harapan &amp; Sayang untuk Ibukk</h2>
+
+          <div class="letter-prose">
+            <p>
+              Semoga aku bisa terus bertumbuh jadi anak yang bukan cuma membanggakan di atas kertas, tapi juga menenangkan untuk Ibukk. Semoga kita selalu diberi waktu yang cukup untuk saling menguatkan, saling memaafkan, tertawa bersama hal-hal sederhana, dan berkumpul dalam ridha-Nya.
+            </p>
+            <p>
+              Ibukk tidak harus selalu kuat sendirian. Jangan terlalu memaksakan diri, jangan terlalu banyak menyimpan beban sendiri, dan jangan lupa untuk sesekali beristirahat.
+            </p>
+            <p class="closing-highlight">
+              <strong>Sehat-sehat terus ya, Ibukk. Aku sayang Ibukk, hari ini, besok, dan seterusnya. Selamat ulang tahun, Ibukk.</strong>
+            </p>
+          </div>
+
+          <!-- Tombol Interaktif: Kirim Peluk Hangat -->
+          <div class="hug-box">
+            <div class="hug-particle-layer" id="hug-particle-layer" aria-hidden="true"></div>
+            <button type="button" class="btn-hug" id="hug-btn">
+              Peluk dari Jauh 🤍
+            </button>
+            <p class="hug-counter" id="hug-counter" aria-live="polite">
+              Belum ada pelukan yang dikirim — ketuk tombol di atas ya, Bu.
+            </p>
+            <p class="hug-message" id="hug-message" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Kartu Interaktif: Balas / Kirim Doa untuk Ibukk -->
+        <div class="reply-card" id="reply-card">
+          <span class="section-tag">Ruang Harapan Ibukk</span>
+          <h3 class="reply-title">Balas / Kirim Doa untuk Ibukk</h3>
+          <p class="reply-desc">
+            Kalau Ibukk berkenan, tuliskan satu harapan atau doa Ibukk di ulang tahun Ibukk kali ini. Boleh disimpan di kartu ini atau langsung dikirim ke WhatsApp-ku.
+          </p>
+
+          <form class="reply-form" id="reply-form" novalidate>
+            <label for="wish-input" class="visually-hidden">Tuliskan harapan atau doa Ibukk di sini</label>
+            <textarea
+              id="wish-input"
+              class="reply-textarea"
+              rows="4"
+              placeholder="Tuliskan doa atau harapan Ibukk di sini..."
+            ></textarea>
+            <p class="reply-error" id="reply-error" role="alert"></p>
+
+            <div class="reply-actions">
+              <button type="button" class="btn-secondary" id="save-card-btn">
+                Simpan di Kartu Ini
+              </button>
+              <button type="button" class="btn-primary" id="send-wa-btn">
+                Kirim ke WhatsApp
+              </button>
+            </div>
+          </form>
+
+          <!-- Kartu Ucapan Balasan Manis di Layar -->
+          <div class="saved-wish-card is-hidden" id="saved-wish-card" aria-live="polite">
+            <div class="saved-wish-badge">Doa &amp; Harapan Ibukk 🤍</div>
+            <blockquote class="saved-wish-text" id="saved-wish-text"></blockquote>
+            <p class="saved-wish-note">
+              Aamiin ya Rabbal 'Alamin. Terima kasih sudah menuliskan doa yang indah ini, Bu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="letter-footer">
+      <div class="container">
+        <p>Dibuat dengan penuh cinta dan doa tulus untuk Ibukk.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
